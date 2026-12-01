@@ -45,6 +45,8 @@ public class PatientService {
 
         Patient newPatient = patientRepository.save(PatientMapper.toModel(patientRequestDTO));
 
+        log.info("Created new patient with id {}", newPatient.getId());
+
         billingServiceGrpcClient.createBillingAccount(newPatient.getId().toString(),  newPatient.getName(),
                 newPatient.getEmail());
         kafkaProducer.sendEvent(newPatient);
@@ -70,12 +72,15 @@ public class PatientService {
 
         Patient updatedPatient = patientRepository.save(patient);
 
+        log.info("Updated patient with id {}", updatedPatient.getId());
+
         return PatientMapper.toDTO(updatedPatient);
 
     }
 
     public void deletePatient (UUID id) {
         patientRepository.deleteById(id);
+        log.info("Deleted patient with id {}", id);
     }
 
 }
