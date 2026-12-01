@@ -10,6 +10,8 @@ import com.pm.patientservice.mapper.PatientMapper;
 import com.pm.patientservice.model.Patient;
 import com.pm.patientservice.repository.PatientRepository;
 import org.springframework.stereotype.Service;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -17,6 +19,8 @@ import java.util.UUID;
 
 
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class PatientService {
 
     /* DEPENDENCY INJECTION */
@@ -24,11 +28,6 @@ public class PatientService {
     private final BillingServiceGrpcClient billingServiceGrpcClient;
     private final KafkaProducer kafkaProducer;
 
-    public PatientService (PatientRepository patientRepository,  BillingServiceGrpcClient billingServiceGrpcClient, KafkaProducer kafkaProducer) {
-        this.patientRepository = patientRepository;
-        this.billingServiceGrpcClient = billingServiceGrpcClient;
-        this.kafkaProducer = kafkaProducer;
-    }
 
     public List<PatientResponseDTO> getPatients () {
         List<Patient> patients = patientRepository.findAll();
