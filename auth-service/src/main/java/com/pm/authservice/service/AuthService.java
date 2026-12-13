@@ -30,4 +30,8 @@ public class AuthService {
 
     }
 
+    public boolean validateToken (String token) {
+        return true;
+    }
+
 }
