@@ -34,7 +34,7 @@ public class JwtValidationGatewayFilterFactory extends
             return webClient.get()
                     .uri("/validate")
                     .header(HttpHeaders.AUTHORIZATION, token)
-                    .retrieve()
+                    .retrieve() // 400 -> throws WebClientResponseException
                     .toBodilessEntity()
                     .then(chain.filter(exchange));
         };
